@@ -1,0 +1,337 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SİSTEME ERİŞİM</title>
+    <style>
+        /* --- GENEL AYARLAR --- */
+        @import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Share+Tech+Mono&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1A002C 0%, #000033 50%, #0D001A 100%); /* Koyu mor-mavi gradyan */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- ARKA PLAN EFEKTLERİ (NEON IZGARA) --- */
+        .neon-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: linear-gradient(to right, rgba(255,0,255,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px; /* Izgara boyutu */
+            animation: moveGrid 30s linear infinite;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        @keyframes moveGrid {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 50px 50px;
+            }
+            /* Izgaranın kayması */
+        }
+
+        /* Ek neon çizgiler */
+        .neon-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+            .neon-lines div {
+                position: absolute;
+                background: linear-gradient(to right, transparent, rgba(138, 43, 226, 0.5), transparent); /* Mor-mavi neon */
+                height: 2px;
+                width: 150%;
+                /* GÜNCELLEME: Hız artırıldı (20s yerine 10s) */
+                animation: neonLineFlow 10s linear infinite;
+            }
+
+                .neon-lines div:nth-child(1) {
+                    top: 10%;
+                    animation-delay: 0s;
+                    transform: rotate(5deg);
+                }
+
+                .neon-lines div:nth-child(2) {
+                    top: 30%;
+                    animation-delay: 2.5s;
+                    transform: rotate(-8deg);
+                }
+
+                .neon-lines div:nth-child(3) {
+                    top: 60%;
+                    animation-delay: 5s;
+                    transform: rotate(12deg);
+                }
+
+                .neon-lines div:nth-child(4) {
+                    top: 85%;
+                    animation-delay: 7.5s;
+                    transform: rotate(-3deg);
+                }
+
+        @keyframes neonLineFlow {
+            0% {
+                left: -100%;
+                opacity: 0.3;
+            }
+
+            50% {
+                left: 50%;
+                opacity: 0.7;
+            }
+
+            100% {
+                left: 200%;
+                opacity: 0.3;
+            }
+        }
+
+
+        /* --- LOGIN KARTI (Glassmorphism) --- */
+        .login-card {
+            position: relative;
+            width: 420px;
+            padding: 40px;
+            /* GÜNCELLEME: Koyu siyah yerine daha açık, yarı saydam bir ton */
+            background: rgba(20, 10, 40, 0.25);
+            backdrop-filter: blur(15px); /* Bulanıklık biraz artırıldı ki yazı okunsun */
+            border-radius: 20px;
+            border: 1px solid rgba(200, 0, 255, 0.2); /* Mor kenarlık */
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.1), 0 0 20px rgba(255, 0, 255, 0.2); /* Gölgeler hafif yumuşatıldı */
+            z-index: 10;
+            text-align: center;
+        }
+
+            .login-card h2 {
+                font-family: 'Major Mono Display', monospace; /* Teknoloji fontu */
+                color: #8A2BE2; /* Mavi-Mor */
+                margin-bottom: 30px;
+                text-transform: uppercase;
+                letter-spacing: 3px;
+                text-shadow: 0 0 15px rgba(138, 43, 226, 0.7), 0 0 25px rgba(0, 255, 255, 0.5); /* Neon gölge */
+                font-size: 1.8rem;
+            }
+
+        /* --- INPUT ALANLARI --- */
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+            .input-group label {
+                display: block;
+                color: #C2DFFF; /* Açık mavi */
+                margin-bottom: 8px;
+                font-size: 0.95rem;
+                font-family: 'Share Tech Mono', monospace; /* Monospace label */
+            }
+
+            .input-group input {
+                width: 100%;
+                padding: 14px 18px;
+                background: rgba(255, 255, 255, 0.08); /* Hafif şeffaf beyaz */
+                border: 1px solid rgba(138, 43, 226, 0.4); /* Mor kenarlık */
+                border-radius: 10px;
+                color: #E0FFFF; /* Açık turkuaz metin */
+                font-size: 1.05rem;
+                outline: none;
+                transition: all 0.4s ease-in-out;
+                box-shadow: inset 0 0 8px rgba(0, 255, 255, 0.1); /* İç neon gölge */
+            }
+
+                .input-group input::placeholder {
+                    color: rgba(224, 255, 255, 0.6);
+                }
+
+                .input-group input:focus {
+                    border-color: #00FFFF; /* Turkuaz odak kenarlığı */
+                    box-shadow: 0 0 15px rgba(0, 255, 255, 0.6), inset 0 0 10px rgba(0, 255, 255, 0.3); /* Neon odak gölgesi */
+                }
+
+        /* --- ŞİFRE ALANI VE FENER --- */
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+            .password-wrapper input {
+                padding-right: 50px;
+                position: relative;
+                z-index: 2;
+            }
+
+        /* Fener Işığı Animasyonu */
+        .flashlight-beam {
+            position: absolute;
+            top: 50%;
+            left: -350px; /* Ekranın sol tarafından gelsin */
+            transform: translateY(-50%) rotate(-5deg); /* Hafif açılı */
+            width: 400px;
+            height: 120px; /* Işığın genişliği */
+            background: linear-gradient(to right, rgba(255, 0, 255, 0.7) 0%, rgba(0, 255, 255, 0.4) 50%, transparent 100%); /* Mor-turkuaz neon ışık */
+            clip-path: polygon(100% 50%, 0 0, 0 100%);
+            opacity: 0; /* Başlangıçta gizli */
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 100;
+            mix-blend-mode: screen; /* Işık efekti için screen */
+            filter: blur(8px);
+        }
+
+        /* Fener Açıldığında */
+        .password-wrapper.light-on .flashlight-beam {
+            opacity: 1;
+            left: -10px; /* Işığın inputun üstüne gelmesi */
+        }
+
+        /* Göz İkonu */
+        .toggle-password {
+            position: absolute;
+            right: 18px;
+            cursor: pointer;
+            color: #99FFFF; /* Açık turkuaz */
+            z-index: 3;
+            transition: color 0.3s;
+        }
+
+            .toggle-password:hover {
+                color: #E600FF; /* Parlak pembe */
+                text-shadow: 0 0 8px rgba(230, 0, 255, 0.8);
+            }
+
+        /* --- BUTTON --- */
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #E600FF 0%, #00FFFF 100%); /* Pembe-Turkuaz neon gradyan */
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s ease-in-out;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+            .login-btn:hover {
+                background: linear-gradient(90deg, #00FFFF 0%, #E600FF 100%); /* Gradyan yönü değişimi */
+                transform: scale(1.03);
+                box-shadow: 0 0 25px rgba(230, 0, 255, 0.6), 0 0 10px rgba(0, 255, 255, 0.8);
+                color: #fff; /* Hover'da beyaz yazı */
+                text-shadow: 0 0 5px rgba(255,255,255,0.7);
+            }
+
+        /* Kapatma çarpısı */
+        .close-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: color 0.3s;
+        }
+
+            .close-icon:hover {
+                color: #E600FF; /* Pembe neon */
+                text-shadow: 0 0 10px rgba(230, 0, 255, 0.8);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="neon-grid"></div>
+    <div class="neon-lines">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <div class="login-card">
+        <div class="close-icon">✖</div>
+        <h2>SİSTEME ERİŞİM</h2>
+        <form action="#">
+            <div class="input-group">
+                <label for="username">Kullanıcı Adı:</label>
+                <input type="text" id="username" placeholder="developer@code.com" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Şifre:</label>
+                <div class="password-wrapper" id="passwordWrapper">
+                    <div class="flashlight-beam"></div>
+
+                    <input type="password" id="password" placeholder="********" autocomplete="off">
+
+                    <div class="toggle-password" id="toggleBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="login-btn">GİRİŞ YAP</button>
+        </form>
+    </div>
+
+    <script>
+        // Elemanları seçelim
+        const toggleBtn = document.getElementById('toggleBtn');
+        const passwordInput = document.getElementById('password');
+        const passwordWrapper = document.getElementById('passwordWrapper');
+
+        toggleBtn.addEventListener('click', function () {
+            // Şifre görünürlüğünü değiştir
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Işık Sınıfını Aç/Kapat
+            passwordWrapper.classList.toggle('light-on');
+
+            // İkonu değiştir (Açık göz / Kapalı göz)
+            if (type === 'text') {
+                // Gözü çizik yap (ışık açık)
+                this.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+                this.style.color = "#E600FF"; // Pembe neon
+            } else {
+                // Normal göz (ışık kapalı)
+                this.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+                this.style.color = "#99FFFF"; // Turkuaz
+            }
+        });
+    </script>
+</body>
+</html>
